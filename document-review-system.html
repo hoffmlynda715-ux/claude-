@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档审核系统 - 流程演示</title>
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* 色彩系统 */
+            --obsidian: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --graphite: #2A2A2A;
+            --steel: #3A3A3A;
+            --pewter: #4A4A4A;
+            --silver: #6A6A6A;
+            --platinum: #8A8A8A;
+            --mercury: #AAAAAA;
+            --pearl: #CCCCCC;
+            --silk: #EEEEEE;
+            --snow: #F8F9FA;
+            --ivory: #FDFDFD;
+
+            /* 功能色 */
+            --emerald: #2D5A3D;
+            --emerald-light: #F0FDF4;
+            --amber: #8B5A2B;
+            --amber-light: #FEF3E2;
+            --ruby: #8B2635;
+            --ruby-light: #FEF2F2;
+            --sapphire: #2B4A6B;
+            --sapphire-light: #EFF6FF;
+
+            /* 字体系统 */
+            --font-primary: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* 字号系统 */
+            --text-xs: 11px;
+            --text-sm: 13px;
+            --text-base: 15px;
+            --text-lg: 17px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* 字重系统 */
+            --weight-light: 300;
+            --weight-normal: 400;
+            --weight-medium: 500;
+            --weight-semibold: 600;
+            --weight-bold: 700;
+
+            /* 间距系统 */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+
+            /* 阴影系统 */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+            /* 圆角系统 */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+
+            /* 动画系统 */
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.6, 1);
+            --duration-fast: 200ms;
+            --duration-normal: 300ms;
+            --duration-slow: 500ms;
+        }
+
+        /* ==================== Reset & Base Styles ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--graphite);
+            background: var(--silk);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==================== Layout ==================== */
+        .header {
+            background: var(--obsidian);
+            color: var(--ivory);
+            padding: var(--space-6) var(--space-8);
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-light);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .nav-tab {
+            padding: var(--space-3) var(--space-6);
+            background: transparent;
+            color: var(--pearl);
+            border: 1px solid var(--steel);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .nav-tab:hover {
+            background: var(--charcoal);
+            border-color: var(--pewter);
+            color: var(--ivory);
+        }
+
+        .nav-tab.active {
+            background: var(--ivory);
+            color: var(--obsidian);
+            border-color: var(--ivory);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-12) var(--space-8);
+        }
+
+        /* ==================== Flow Comparison Section ==================== */
+        .flow-comparison {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+            margin-bottom: var(--space-16);
+        }
+
+        .flow-card {
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--duration-normal) var(--ease-standard);
+            border: 2px solid transparent;
+        }
+
+        .flow-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .flow-card.supplier {
+            border-color: var(--sapphire);
+        }
+
+        .flow-card.high-score {
+            border-color: var(--emerald);
+            background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%);
+        }
+
+        .flow-card.low-score {
+            border-color: var(--amber);
+        }
+
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--silk);
+        }
+
+        .flow-title {
+            font-size: var(--text-xl);
+            font-weight: var(--weight-semibold);
+            letter-spacing: 0.025em;
+            color: var(--graphite);
+        }
+
+        .flow-badge {
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: var(--weight-bold);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .flow-badge.high {
+            background: var(--emerald-light);
+            color: var(--emerald);
+        }
+
+        .flow-badge.medium {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .flow-badge.normal {
+            background: var(--sapphire-light);
+            color: var(--sapphire);
+        }
+
+        .flow-steps {
+            margin-bottom: var(--space-6);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--space-5);
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 13px;
+            top: 32px;
+            width: 2px;
+            height: calc(100% + 8px);
+            background: var(--pearl);
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: var(--obsidian);
+            color: var(--ivory);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-xs);
+            font-weight: var(--weight-bold);
+            flex-shrink: 0;
+            margin-right: var(--space-4);
+            z-index: 1;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-label {
+            font-size: var(--text-base);
+            font-weight: var(--weight-medium);
+            color: var(--graphite);
+            margin-bottom: var(--space-1);
+        }
+
+        .step-detail {
+            font-size: var(--text-sm);
+            color: var(--silver);
+            letter-spacing: 0.025em;
+        }
+
+        .flow-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+            padding-top: var(--space-6);
+            border-top: 2px solid var(--silk);
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-bold);
+            color: var(--obsidian);
+            font-family: var(--font-mono);
+        }
+
+        .metric-label {
+            font-size: var(--text-xs);
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: var(--space-1);
+        }
+
+        .highlight-star {
+            color: #FFD700;
+            font-size: var(--text-lg);
+            margin-left: var(--space-2);
+        }
+
+        /* ==================== Interactive Demo Section ==================== */
+        .demo-section {
+            display: none;
+        }
+
+        .demo-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: var(--text-3xl);
+            font-weight: var(--weight-light);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: var(--space-12);
+            color: var(--obsidian);
+        }
+
+        /* ==================== Upload Interface ==================== */
+        .upload-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .upload-zone {
+            background: var(--ivory);
+            border: 3px dashed var(--pearl);
+            border-radius: var(--radius-xl);
+            padding: var(--space-16);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--graphite);
+            background: var(--snow);
+        }
+
+        .upload-zone.dragging {
+            border-color: var(--sapphire);
+            background: var(--sapphire-light);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-6);
+            opacity: 0.3;
+        }
+
+        .upload-text {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-medium);
+            color: var(--graphite);
+            margin-bottom: var(--space-2);
+        }
+
+        .upload-hint {
+            font-size: var(--text-sm);
+            color: var(--silver);
+            letter-spacing: 0.025em;
+        }
+
+        /* AI识别结果 */
+        .ai-result {
+            margin-top: var(--space-8);
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all var(--duration-slow) var(--ease-smooth);
+        }
+
+        .ai-result.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--silk);
+        }
+
+        .ai-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--sapphire), var(--graphite));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ivory);
+            font-size: var(--text-lg);
+        }
+
+        .ai-title {
+            font-size: var(--text-xl);
+            font-weight: var(--weight-semibold);
+            color: var(--obsidian);
+        }
+
+        .ai-fields {
+            display: grid;
+            gap: var(--space-5);
+        }
+
+        .field-group {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .field-label {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .field-value {
+            padding: var(--space-3) var(--space-4);
+            background: var(--snow);
+            border: 1px solid var(--pearl);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            color: var(--graphite);
+        }
+
+        .field-value.highlight {
+            border-color: var(--amber);
+            background: var(--amber-light);
+        }
+
+        .field-value.confirm {
+            border-color: var(--emerald);
+            background: var(--emerald-light);
+        }
+
+        /* 确认问题区域 */
+        .question-section {
+            margin-top: var(--space-8);
+            padding: var(--space-6);
+            background: var(--amber-light);
+            border-left: 4px solid var(--amber);
+            border-radius: var(--radius-lg);
+        }
+
+        .question-title {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            color: var(--amber);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .question-item {
+            margin-bottom: var(--space-4);
+        }
+
+        .question-text {
+            font-size: var(--text-base);
+            color: var(--graphite);
+            margin-bottom: var(--space-3);
+        }
+
+        .question-options {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        /* 按钮系统 */
+        .luxury-button {
+            font-family: var(--font-primary);
+            font-weight: var(--weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-standard);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .luxury-button.size-md {
+            padding: var(--space-3) var(--space-6);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-lg);
+        }
+
+        .luxury-button.size-lg {
+            padding: var(--space-4) var(--space-8);
+            font-size: var(--text-base);
+            border-radius: var(--radius-xl);
+        }
+
+        .luxury-button.variant-primary {
+            background: var(--obsidian);
+            color: var(--ivory);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .luxury-button.variant-primary:hover {
+            background: var(--charcoal);
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-2px);
+        }
+
+        .luxury-button.variant-secondary {
+            background: var(--ivory);
+            color: var(--obsidian);
+            border: 1px solid var(--pearl);
+        }
+
+        .luxury-button.variant-secondary:hover {
+            background: var(--snow);
+            border-color: var(--silver);
+        }
+
+        .luxury-button.variant-success {
+            background: var(--emerald);
+            color: var(--ivory);
+        }
+
+        .luxury-button.variant-success:hover {
+            background: #3d7a54;
+            transform: translateY(-2px);
+        }
+
+        .luxury-button.variant-danger {
+            background: var(--ruby);
+            color: var(--ivory);
+        }
+
+        .luxury-button.variant-danger:hover {
+            background: #a33547;
+            transform: translateY(-2px);
+        }
+
+        /* 光扫效果 */
+        .luxury-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .luxury-button:hover::before {
+            left: 100%;
+        }
+
+        /* ==================== Review List ==================== */
+        .review-list {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .list-filters {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+            padding: var(--space-6);
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-button {
+            flex: 1;
+            padding: var(--space-4) var(--space-6);
+            background: var(--snow);
+            border: 2px solid var(--pearl);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            font-weight: var(--weight-medium);
+            color: var(--graphite);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .filter-button.active {
+            background: var(--obsidian);
+            color: var(--ivory);
+            border-color: var(--obsidian);
+        }
+
+        .batch-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+            padding: var(--space-5);
+            background: var(--emerald-light);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--emerald);
+        }
+
+        .selected-count {
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            color: var(--emerald);
+        }
+
+        .review-items {
+            display: grid;
+            gap: var(--space-4);
+        }
+
+        .review-item {
+            background: var(--ivory);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 40px 1fr auto;
+            gap: var(--space-5);
+            align-items: center;
+            transition: all var(--duration-fast) var(--ease-standard);
+            border: 2px solid transparent;
+        }
+
+        .review-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+
+        .review-item.high-score {
+            border-left: 4px solid var(--emerald);
+        }
+
+        .review-item.low-score {
+            border-left: 4px solid var(--amber);
+        }
+
+        .item-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .item-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-6);
+        }
+
+        .info-field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+
+        .info-label {
+            font-size: var(--text-xs);
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-value {
+            font-size: var(--text-base);
+            font-weight: var(--weight-medium);
+            color: var(--graphite);
+        }
+
+        .score-badge {
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-bold);
+            font-family: var(--font-mono);
+        }
+
+        .score-badge.high {
+            background: var(--emerald-light);
+            color: var(--emerald);
+        }
+
+        .score-badge.low {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        /* ==================== Modal ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--duration-normal) var(--ease-standard);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            padding: var(--space-10);
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            transform: scale(0.9) translateY(20px);
+            transition: transform var(--duration-normal) var(--ease-smooth);
+        }
+
+        .modal-overlay.visible .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+            padding-bottom: var(--space-5);
+            border-bottom: 2px solid var(--silk);
+        }
+
+        .modal-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-semibold);
+            color: var(--obsidian);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--snow);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--text-lg);
+            color: var(--silver);
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .modal-close:hover {
+            background: var(--pearl);
+            color: var(--graphite);
+        }
+
+        .modal-content {
+            margin-bottom: var(--space-8);
+        }
+
+        .review-detail-grid {
+            display: grid;
+            gap: var(--space-5);
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: var(--space-4);
+            align-items: start;
+        }
+
+        .detail-label {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding-top: var(--space-2);
+        }
+
+        .detail-value {
+            padding: var(--space-3) var(--space-4);
+            background: var(--snow);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            color: var(--graphite);
+        }
+
+        .issue-section {
+            margin-top: var(--space-6);
+            padding: var(--space-5);
+            background: var(--ruby-light);
+            border-left: 4px solid var(--ruby);
+            border-radius: var(--radius-lg);
+        }
+
+        .issue-title {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            color: var(--ruby);
+            margin-bottom: var(--space-3);
+        }
+
+        .issue-list {
+            list-style: none;
+        }
+
+        .issue-item {
+            padding: var(--space-2) 0;
+            color: var(--graphite);
+            font-size: var(--text-base);
+        }
+
+        .issue-item::before {
+            content: '•';
+            color: var(--ruby);
+            font-weight: bold;
+            margin-right: var(--space-3);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: flex-end;
+        }
+
+        /* ==================== Loading Animation ==================== */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--pearl);
+            border-top-color: var(--obsidian);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 1024px) {
+            .flow-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .item-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: var(--space-6) var(--space-4);
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: var(--space-4);
+            }
+
+            .nav-tabs {
+                width: 100%;
+            }
+
+            .nav-tab {
+                flex: 1;
+                text-align: center;
+            }
+
+            .field-group {
+                grid-template-columns: 1fr;
+            }
+
+            .item-info {
+                grid-template-columns: 1fr;
+            }
+
+            .review-item {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">文档审核系统</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-view="overview">流程概览</button>
+                <button class="nav-tab" data-view="supplier">供应商端</button>
+                <button class="nav-tab" data-view="reviewer">远景端</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 流程概览 -->
+        <section class="demo-section active" id="overview">
+            <h1 class="section-title">三大核心流程</h1>
+
+            <div class="flow-comparison">
+                <!-- 供应商端流程 -->
+                <div class="flow-card supplier">
+                    <div class="flow-header">
+                        <h3 class="flow-title">供应商端 - 正常流程</h3>
+                        <span class="flow-badge normal">标准流程</span>
+                    </div>
+
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-label">进入上传页</div>
+                                <div class="step-detail">点击主页上传按钮</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-label">拖拽文件</div>
+                                <div class="step-detail">0次点击，自动触发AI识别</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-label">确认疑问</div>
+                                <div class="step-detail">2次点击确认AI识别的疑问点</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <div class="step-label">补充信息</div>
+                                <div class="step-detail">1次点击填写缺失字段</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <div class="step-label">提交审核</div>
+                                <div class="step-detail">1次点击完成提交</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-metrics">
+                        <div class="metric">
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">总点击次数</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">5分钟</div>
+                            <div class="metric-label">完成时间</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 远景端高分单 -->
+                <div class="flow-card high-score">
+                    <div class="flow-header">
+                        <h3 class="flow-title">远景端 - 高分单</h3>
+                        <span class="flow-badge high">极速通道 <span class="highlight-star">⭐</span></span>
+                    </div>
+
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-label">批量通过</div>
+                                <div class="step-detail">选中高分单，一键批量审批</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">✓</div>
+                            <div class="step-content">
+                                <div class="step-label">完成审核</div>
+                                <div class="step-detail">系统自动通知供应商</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-metrics">
+                        <div class="metric">
+                            <div class="metric-value">1</div>
+                            <div class="metric-label">总点击次数</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">10秒</div>
+                            <div class="metric-label">完成时间</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 远景端低分单 -->
+                <div class="flow-card low-score">
+                    <div class="flow-header">
+                        <h3 class="flow-title">远景端 - 低分单</h3>
+                        <span class="flow-badge medium">详细审核</span>
+                    </div>
+
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-label">打开审核弹窗</div>
+                                <div class="step-detail">点击单据查看详情</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-label">判断问题</div>
+                                <div class="step-detail">2次点击标注问题点</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-label">决策</div>
+                                <div class="step-detail">1次点击通过或退回</div>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="step-number">✓</div>
+                            <div class="step-content">
+                                <div class="step-label">完成审核</div>
+                                <div class="step-detail">系统记录审核结果</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-metrics">
+                        <div class="metric">
+                            <div class="metric-value">4</div>
+                            <div class="metric-label">总点击次数</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2分钟</div>
+                            <div class="metric-label">完成时间</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 供应商端演示 -->
+        <section class="demo-section" id="supplier">
+            <h1 class="section-title">供应商上传界面</h1>
+
+            <div class="upload-container">
+                <!-- 拖拽上传区 -->
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">拖拽文件至此处或点击上传</div>
+                    <div class="upload-hint">支持 PDF、JPG、PNG 格式，最大 10MB</div>
+                </div>
+
+                <!-- AI识别结果 -->
+                <div class="ai-result" id="aiResult">
+                    <div class="ai-header">
+                        <div class="ai-icon">🤖</div>
+                        <div class="ai-title">AI识别结果</div>
+                    </div>
+
+                    <div class="ai-fields">
+                        <div class="field-group">
+                            <div class="field-label">发票号码</div>
+                            <div class="field-value confirm">INV-2025-001234</div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-label">开票日期</div>
+                            <div class="field-value confirm">2025-10-15</div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-label">金额</div>
+                            <div class="field-value highlight">¥12,450.00 (?)</div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-label">税率</div>
+                            <div class="field-value highlight">13% (?)</div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-label">供应商名称</div>
+                            <div class="field-value confirm">上海科技有限公司</div>
+                        </div>
+                    </div>
+
+                    <!-- 确认疑问区域 -->
+                    <div class="question-section">
+                        <div class="question-title">
+                            <span>⚠️</span>
+                            <span>需要您确认以下疑问</span>
+                        </div>
+
+                        <div class="question-item">
+                            <div class="question-text">1. 金额识别为 ¥12,450.00，是否正确?</div>
+                            <div class="question-options">
+                                <button class="luxury-button size-md variant-success">✓ 正确</button>
+                                <button class="luxury-button size-md variant-secondary">✎ 修改</button>
+                            </div>
+                        </div>
+
+                        <div class="question-item">
+                            <div class="question-text">2. 税率识别为 13%，是否正确?</div>
+                            <div class="question-options">
+                                <button class="luxury-button size-md variant-success">✓ 正确</button>
+                                <button class="luxury-button size-md variant-secondary">✎ 修改</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div style="margin-top: 32px; text-align: center;">
+                        <button class="luxury-button size-lg variant-primary" onclick="submitDocument()">
+                            <span>提交审核</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 远景端演示 -->
+        <section class="demo-section" id="reviewer">
+            <h1 class="section-title">审核列表</h1>
+
+            <div class="review-list">
+                <!-- 筛选器 -->
+                <div class="list-filters">
+                    <button class="filter-button active">全部待审核</button>
+                    <button class="filter-button">高分单 (≥85分)</button>
+                    <button class="filter-button">低分单 (<85分)</button>
+                </div>
+
+                <!-- 批量操作 -->
+                <div class="batch-actions">
+                    <div class="selected-count">已选择 3 条高分单</div>
+                    <button class="luxury-button size-md variant-success" onclick="batchApprove()">
+                        <span>✓</span>
+                        <span>批量通过</span>
+                    </button>
+                </div>
+
+                <!-- 审核项目列表 -->
+                <div class="review-items">
+                    <!-- 高分单1 -->
+                    <div class="review-item high-score">
+                        <input type="checkbox" class="item-checkbox" checked>
+                        <div class="item-info">
+                            <div class="info-field">
+                                <div class="info-label">发票号码</div>
+                                <div class="info-value">INV-2025-001234</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">供应商</div>
+                                <div class="info-value">上海科技有限公司</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">金额</div>
+                                <div class="info-value">¥12,450.00</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">AI评分</div>
+                                <span class="score-badge high">92分</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="luxury-button size-md variant-success">
+                                <span>✓</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 高分单2 -->
+                    <div class="review-item high-score">
+                        <input type="checkbox" class="item-checkbox" checked>
+                        <div class="item-info">
+                            <div class="info-field">
+                                <div class="info-label">发票号码</div>
+                                <div class="info-value">INV-2025-001235</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">供应商</div>
+                                <div class="info-value">北京智能设备公司</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">金额</div>
+                                <div class="info-value">¥8,900.00</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">AI评分</div>
+                                <span class="score-badge high">88分</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="luxury-button size-md variant-success">
+                                <span>✓</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 高分单3 -->
+                    <div class="review-item high-score">
+                        <input type="checkbox" class="item-checkbox" checked>
+                        <div class="item-info">
+                            <div class="info-field">
+                                <div class="info-label">发票号码</div>
+                                <div class="info-value">INV-2025-001236</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">供应商</div>
+                                <div class="info-value">深圳电子科技</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">金额</div>
+                                <div class="info-value">¥15,200.00</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">AI评分</div>
+                                <span class="score-badge high">90分</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="luxury-button size-md variant-success">
+                                <span>✓</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 低分单1 -->
+                    <div class="review-item low-score">
+                        <input type="checkbox" class="item-checkbox">
+                        <div class="item-info">
+                            <div class="info-field">
+                                <div class="info-label">发票号码</div>
+                                <div class="info-value">INV-2025-001237</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">供应商</div>
+                                <div class="info-value">杭州物流有限公司</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">金额</div>
+                                <div class="info-value">¥23,500.00</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">AI评分</div>
+                                <span class="score-badge low">72分</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="luxury-button size-md variant-secondary" onclick="openReviewModal()">
+                                <span>详细审核</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 低分单2 -->
+                    <div class="review-item low-score">
+                        <input type="checkbox" class="item-checkbox">
+                        <div class="item-info">
+                            <div class="info-field">
+                                <div class="info-label">发票号码</div>
+                                <div class="info-value">INV-2025-001238</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">供应商</div>
+                                <div class="info-value">成都建材贸易</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">金额</div>
+                                <div class="info-value">¥31,800.00</div>
+                            </div>
+                            <div class="info-field">
+                                <div class="info-label">AI评分</div>
+                                <span class="score-badge low">68分</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="luxury-button size-md variant-secondary" onclick="openReviewModal()">
+                                <span>详细审核</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 审核弹窗 -->
+    <div class="modal-overlay" id="reviewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">详细审核</h2>
+                <button class="modal-close" onclick="closeReviewModal()">✕</button>
+            </div>
+
+            <div class="modal-content">
+                <div class="review-detail-grid">
+                    <div class="detail-row">
+                        <div class="detail-label">发票号码</div>
+                        <div class="detail-value">INV-2025-001237</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">供应商名称</div>
+                        <div class="detail-value">杭州物流有限公司</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">开票日期</div>
+                        <div class="detail-value">2025-10-18</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">金额</div>
+                        <div class="detail-value">¥23,500.00</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">税率</div>
+                        <div class="detail-value">9%</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">AI评分</div>
+                        <span class="score-badge low">72分</span>
+                    </div>
+                </div>
+
+                <!-- 问题列表 -->
+                <div class="issue-section">
+                    <div class="issue-title">AI检测到以下问题</div>
+                    <ul class="issue-list">
+                        <li class="issue-item">发票章印不清晰，置信度 68%</li>
+                        <li class="issue-item">金额数字与大写不完全匹配</li>
+                        <li class="issue-item">税号格式可能存在异常</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="luxury-button size-md variant-danger" onclick="rejectDocument()">
+                    <span>✕</span>
+                    <span>退回修改</span>
+                </button>
+                <button class="luxury-button size-md variant-success" onclick="approveDocument()">
+                    <span>✓</span>
+                    <span>审核通过</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 导航切换 ====================
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const demoSections = document.querySelectorAll('.demo-section');
+
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 更新激活状态
+                navTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // 切换显示的section
+                const view = tab.dataset.view;
+                demoSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(view).classList.add('active');
+            });
+        });
+
+        // ==================== 文件上传 ====================
+        const uploadZone = document.getElementById('uploadZone');
+        const aiResult = document.getElementById('aiResult');
+
+        // 拖拽事件
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragging');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragging');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragging');
+
+            // 模拟文件上传和AI识别
+            setTimeout(() => {
+                aiResult.classList.add('visible');
+                uploadZone.style.opacity = '0.5';
+            }, 1000);
+        });
+
+        // 点击上传
+        uploadZone.addEventListener('click', () => {
+            setTimeout(() => {
+                aiResult.classList.add('visible');
+                uploadZone.style.opacity = '0.5';
+            }, 1000);
+        });
+
+        // ==================== 文档提交 ====================
+        function submitDocument() {
+            alert('✓ 文档已提交审核！\n\n系统将自动通知远景审核团队。');
+        }
+
+        // ==================== 批量通过 ====================
+        function batchApprove() {
+            const loading = document.createElement('div');
+            loading.className = 'loading';
+            event.target.appendChild(loading);
+
+            setTimeout(() => {
+                alert('✓ 批量审核通过！\n\n3条高分单已自动通过审核。\n总计用时：10秒\n总点击：1次');
+                location.reload();
+            }, 1500);
+        }
+
+        // ==================== 审核弹窗 ====================
+        const reviewModal = document.getElementById('reviewModal');
+
+        function openReviewModal() {
+            reviewModal.classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewModal() {
+            reviewModal.classList.remove('visible');
+            document.body.style.overflow = '';
+        }
+
+        function approveDocument() {
+            alert('✓ 审核通过！\n\n文档已通过审核，供应商将收到通知。');
+            closeReviewModal();
+        }
+
+        function rejectDocument() {
+            const reason = prompt('请输入退回原因（AI已自动生成推荐原因）：\n\n推荐原因：\n1. 发票章印不清晰\n2. 金额数字与大写不匹配\n3. 税号格式异常');
+
+            if (reason) {
+                alert('✕ 文档已退回！\n\n退回原因：' + reason + '\n\n供应商将收到通知并重新上传。');
+                closeReviewModal();
+            }
+        }
+
+        // 点击遮罩关闭弹窗
+        reviewModal.addEventListener('click', (e) => {
+            if (e.target === reviewModal) {
+                closeReviewModal();
+            }
+        });
+
+        // ESC键关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && reviewModal.classList.contains('visible')) {
+                closeReviewModal();
+            }
+        });
+    </script>
+</body>
+</html>
