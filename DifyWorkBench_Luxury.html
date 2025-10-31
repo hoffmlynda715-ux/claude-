@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dify WorkBench - 奢侈品级工作流设计器</title>
+    <style>
+        /* ==================== CSS Variables - 奢侈品级工业设计系统 ==================== */
+        :root {
+            /* 12级灰度色彩系统 */
+            --obsidian: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --graphite: #2A2A2A;
+            --steel: #3A3A3A;
+            --pewter: #4A4A4A;
+            --silver: #6A6A6A;
+            --platinum: #8A8A8A;
+            --mercury: #AAAAAA;
+            --pearl: #CCCCCC;
+            --silk: #EEEEEE;
+            --snow: #F8F9FA;
+            --ivory: #FDFDFD;
+
+            /* 功能色系统 */
+            --emerald: #2D5A3D;
+            --emerald-light: #F0FDF4;
+            --amber: #8B5A2B;
+            --amber-light: #FEF3E2;
+            --ruby: #8B2635;
+            --ruby-light: #FEF2F2;
+            --sapphire: #2B4A6B;
+            --sapphire-light: #EFF6FF;
+            --violet: #5B3A6B;
+            --violet-light: #F5F3FF;
+
+            /* 字体系统 */
+            --font-primary: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* 字号系统 */
+            --text-xs: 11px;
+            --text-sm: 13px;
+            --text-base: 15px;
+            --text-lg: 17px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* 字重系统 */
+            --weight-light: 300;
+            --weight-normal: 400;
+            --weight-medium: 500;
+            --weight-semibold: 600;
+            --weight-bold: 700;
+
+            /* 间距系统 */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+
+            /* 阴影系统 */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+            /* 圆角系统 */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+
+            /* 动画系统 */
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.6, 1);
+            --duration-fast: 200ms;
+            --duration-normal: 300ms;
+            --duration-slow: 500ms;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--graphite);
+            background: var(--silk);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==================== Header ==================== */
+        .header {
+            background: var(--obsidian);
+            color: var(--ivory);
+            padding: var(--space-5) var(--space-8);
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-light);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--sapphire), var(--violet));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-4);
+            align-items: center;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: var(--space-8);
+            display: grid;
+            grid-template-columns: 280px 1fr 400px;
+            gap: var(--space-6);
+            height: calc(100vh - 80px);
+        }
+
+        /* ==================== Node Palette ==================== */
+        .node-palette {
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            overflow-y: auto;
+        }
+
+        .palette-title {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: var(--space-6);
+            color: var(--obsidian);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--silk);
+        }
+
+        .palette-category {
+            margin-bottom: var(--space-6);
+        }
+
+        .category-label {
+            font-size: var(--text-xs);
+            font-weight: var(--weight-bold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--silver);
+            margin-bottom: var(--space-3);
+        }
+
+        .palette-node {
+            background: var(--snow);
+            border: 2px solid var(--pearl);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            cursor: grab;
+            transition: all var(--duration-fast) var(--ease-standard);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .palette-node:hover {
+            transform: translateX(4px);
+            border-color: var(--graphite);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .palette-node:active {
+            cursor: grabbing;
+        }
+
+        .node-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-base);
+            flex-shrink: 0;
+        }
+
+        .node-icon.start { background: var(--emerald-light); color: var(--emerald); }
+        .node-icon.llm { background: var(--sapphire-light); color: var(--sapphire); }
+        .node-icon.http { background: var(--violet-light); color: var(--violet); }
+        .node-icon.code { background: var(--amber-light); color: var(--amber); }
+        .node-icon.condition { background: var(--pearl); color: var(--graphite); }
+        .node-icon.end { background: var(--ruby-light); color: var(--ruby); }
+
+        .node-label {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--graphite);
+        }
+
+        /* ==================== Canvas ==================== */
+        .canvas-container {
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .canvas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--silk);
+        }
+
+        .canvas-title {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--obsidian);
+        }
+
+        .canvas-tools {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .canvas {
+            flex: 1;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 19px, var(--pearl) 19px, var(--pearl) 20px),
+                repeating-linear-gradient(90deg, transparent, transparent 19px, var(--pearl) 19px, var(--pearl) 20px);
+            background-size: 20px 20px;
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: auto;
+            min-height: 400px;
+        }
+
+        .workflow-node {
+            position: absolute;
+            background: var(--ivory);
+            border: 2px solid var(--pearl);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            min-width: 200px;
+            cursor: move;
+            transition: all var(--duration-fast) var(--ease-standard);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .workflow-node:hover {
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+
+        .workflow-node.selected {
+            border-color: var(--sapphire);
+            box-shadow: 0 0 0 3px var(--sapphire-light);
+        }
+
+        .workflow-node.start { border-left: 4px solid var(--emerald); }
+        .workflow-node.llm { border-left: 4px solid var(--sapphire); }
+        .workflow-node.http { border-left: 4px solid var(--violet); }
+        .workflow-node.code { border-left: 4px solid var(--amber); }
+        .workflow-node.condition { border-left: 4px solid var(--graphite); }
+        .workflow-node.end { border-left: 4px solid var(--ruby); }
+
+        .node-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+        }
+
+        .node-title {
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            color: var(--graphite);
+            flex: 1;
+        }
+
+        .node-type-badge {
+            font-size: var(--text-xs);
+            font-weight: var(--weight-bold);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+        }
+
+        .node-type-badge.start { background: var(--emerald-light); color: var(--emerald); }
+        .node-type-badge.llm { background: var(--sapphire-light); color: var(--sapphire); }
+        .node-type-badge.http { background: var(--violet-light); color: var(--violet); }
+        .node-type-badge.code { background: var(--amber-light); color: var(--amber); }
+        .node-type-badge.condition { background: var(--pearl); color: var(--graphite); }
+        .node-type-badge.end { background: var(--ruby-light); color: var(--ruby); }
+
+        .node-content {
+            font-size: var(--text-sm);
+            color: var(--silver);
+            margin-bottom: var(--space-3);
+        }
+
+        .node-actions {
+            display: flex;
+            gap: var(--space-2);
+            padding-top: var(--space-3);
+            border-top: 1px solid var(--silk);
+        }
+
+        /* ==================== Properties Panel ==================== */
+        .properties-panel {
+            background: var(--ivory);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: var(--space-6);
+            color: var(--obsidian);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--silk);
+        }
+
+        .property-group {
+            margin-bottom: var(--space-6);
+        }
+
+        .property-label {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-2);
+        }
+
+        .property-input {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            background: var(--snow);
+            border: 1px solid var(--pearl);
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--graphite);
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .property-input:focus {
+            outline: none;
+            border-color: var(--sapphire);
+            box-shadow: 0 0 0 3px var(--sapphire-light);
+        }
+
+        .property-textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+
+        .property-select {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            background: var(--snow);
+            border: 1px solid var(--pearl);
+            border-radius: var(--radius-md);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--graphite);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .property-select:focus {
+            outline: none;
+            border-color: var(--sapphire);
+            box-shadow: 0 0 0 3px var(--sapphire-light);
+        }
+
+        /* ==================== YAML Output ==================== */
+        .yaml-output {
+            margin-top: var(--space-6);
+            padding-top: var(--space-6);
+            border-top: 2px solid var(--silk);
+        }
+
+        .yaml-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .yaml-title {
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            color: var(--graphite);
+        }
+
+        .yaml-code {
+            background: var(--obsidian);
+            color: var(--emerald);
+            padding: var(--space-5);
+            border-radius: var(--radius-lg);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre;
+        }
+
+        /* ==================== Button System ==================== */
+        .luxury-button {
+            font-family: var(--font-primary);
+            font-weight: var(--weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-standard);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .luxury-button.size-sm {
+            padding: var(--space-2) var(--space-4);
+            font-size: var(--text-xs);
+            border-radius: var(--radius-md);
+        }
+
+        .luxury-button.size-md {
+            padding: var(--space-3) var(--space-5);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-lg);
+        }
+
+        .luxury-button.size-lg {
+            padding: var(--space-4) var(--space-8);
+            font-size: var(--text-base);
+            border-radius: var(--radius-xl);
+        }
+
+        .luxury-button.variant-primary {
+            background: var(--obsidian);
+            color: var(--ivory);
+            box-shadow: var(--shadow-md);
+        }
+
+        .luxury-button.variant-primary:hover {
+            background: var(--charcoal);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .luxury-button.variant-secondary {
+            background: var(--snow);
+            color: var(--graphite);
+            border: 1px solid var(--pearl);
+        }
+
+        .luxury-button.variant-secondary:hover {
+            background: var(--pearl);
+            border-color: var(--silver);
+        }
+
+        .luxury-button.variant-success {
+            background: var(--emerald);
+            color: var(--ivory);
+        }
+
+        .luxury-button.variant-success:hover {
+            background: #3d7a54;
+            transform: translateY(-2px);
+        }
+
+        .luxury-button.variant-danger {
+            background: var(--ruby);
+            color: var(--ivory);
+        }
+
+        .luxury-button.variant-danger:hover {
+            background: #a33547;
+            transform: translateY(-2px);
+        }
+
+        .luxury-button.variant-ghost {
+            background: transparent;
+            color: var(--silver);
+            border: 1px solid var(--pearl);
+        }
+
+        .luxury-button.variant-ghost:hover {
+            color: var(--graphite);
+            border-color: var(--silver);
+            background: var(--snow);
+        }
+
+        /* 光扫效果 */
+        .luxury-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .luxury-button:hover::before {
+            left: 100%;
+        }
+
+        /* ==================== Empty State ==================== */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--silver);
+            text-align: center;
+            padding: var(--space-8);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-4);
+            opacity: 0.3;
+        }
+
+        .empty-title {
+            font-size: var(--text-xl);
+            font-weight: var(--weight-semibold);
+            color: var(--graphite);
+            margin-bottom: var(--space-2);
+        }
+
+        .empty-text {
+            font-size: var(--text-base);
+            color: var(--silver);
+        }
+
+        /* ==================== Stats Bar ==================== */
+        .stats-bar {
+            display: flex;
+            gap: var(--space-6);
+            padding: var(--space-4);
+            background: var(--snow);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+
+        .stat-value {
+            font-size: var(--text-xl);
+            font-weight: var(--weight-bold);
+            color: var(--obsidian);
+            font-family: var(--font-mono);
+        }
+
+        .stat-label {
+            font-size: var(--text-xs);
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 1400px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+                height: auto;
+            }
+
+            .node-palette,
+            .properties-panel {
+                max-height: 300px;
+            }
+        }
+
+        /* ==================== Scrollbar Styling ==================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--snow);
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pearl);
+            border-radius: var(--radius-sm);
+            transition: background var(--duration-fast);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--silver);
+        }
+
+        /* ==================== Node Connection Lines ==================== */
+        .connection-line {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line line {
+            stroke: var(--silver);
+            stroke-width: 2;
+            stroke-dasharray: 5, 5;
+            opacity: 0.5;
+        }
+
+        /* ==================== Animation ==================== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: slideIn var(--duration-normal) var(--ease-smooth);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span>Dify WorkBench</span>
+            </div>
+            <div class="header-actions">
+                <button class="luxury-button size-md variant-ghost" onclick="clearWorkflow()">
+                    <span>🗑️</span>
+                    <span>清空</span>
+                </button>
+                <button class="luxury-button size-md variant-secondary" onclick="exportYAML()">
+                    <span>📥</span>
+                    <span>导出YAML</span>
+                </button>
+                <button class="luxury-button size-md variant-primary" onclick="saveWorkflow()">
+                    <span>💾</span>
+                    <span>保存工作流</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Node Palette -->
+        <aside class="node-palette">
+            <h2 class="palette-title">节点库</h2>
+
+            <div class="palette-category">
+                <div class="category-label">基础节点</div>
+                <div class="palette-node" draggable="true" data-type="start">
+                    <div class="node-icon start">▶</div>
+                    <div class="node-label">开始节点</div>
+                </div>
+                <div class="palette-node" draggable="true" data-type="end">
+                    <div class="node-icon end">⏹</div>
+                    <div class="node-label">结束节点</div>
+                </div>
+            </div>
+
+            <div class="palette-category">
+                <div class="category-label">处理节点</div>
+                <div class="palette-node" draggable="true" data-type="llm">
+                    <div class="node-icon llm">🤖</div>
+                    <div class="node-label">LLM 节点</div>
+                </div>
+                <div class="palette-node" draggable="true" data-type="http">
+                    <div class="node-icon http">🌐</div>
+                    <div class="node-label">HTTP 请求</div>
+                </div>
+                <div class="palette-node" draggable="true" data-type="code">
+                    <div class="node-icon code">💻</div>
+                    <div class="node-label">代码执行</div>
+                </div>
+                <div class="palette-node" draggable="true" data-type="condition">
+                    <div class="node-icon condition">◆</div>
+                    <div class="node-label">条件判断</div>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value" id="nodeCount">0</div>
+                    <div class="stat-label">节点数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="connectionCount">0</div>
+                    <div class="stat-label">连接数</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Canvas -->
+        <section class="canvas-container">
+            <div class="canvas-header">
+                <h2 class="canvas-title">工作流画布</h2>
+                <div class="canvas-tools">
+                    <button class="luxury-button size-sm variant-ghost" onclick="zoomOut()">−</button>
+                    <button class="luxury-button size-sm variant-ghost" onclick="zoomReset()">100%</button>
+                    <button class="luxury-button size-sm variant-ghost" onclick="zoomIn()">+</button>
+                </div>
+            </div>
+
+            <div class="canvas" id="canvas">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📋</div>
+                    <div class="empty-title">开始构建工作流</div>
+                    <div class="empty-text">从左侧节点库拖拽节点到此处</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Panel -->
+        <aside class="properties-panel">
+            <h2 class="panel-title">属性面板</h2>
+
+            <div id="propertiesContent">
+                <div class="empty-state">
+                    <div class="empty-icon">⚙️</div>
+                    <div class="empty-title">未选择节点</div>
+                    <div class="empty-text">点击画布中的节点以编辑其属性</div>
+                </div>
+            </div>
+
+            <!-- YAML Output -->
+            <div class="yaml-output">
+                <div class="yaml-header">
+                    <div class="yaml-title">YAML DSL 预览</div>
+                    <button class="luxury-button size-sm variant-ghost" onclick="copyYAML()">
+                        <span>📋</span>
+                        <span>复制</span>
+                    </button>
+                </div>
+                <pre class="yaml-code" id="yamlOutput">app:
+  name: "未命名工作流"
+  mode: "workflow"
+
+workflow:
+  nodes: []
+
+# 从左侧拖拽节点开始构建工作流</pre>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // ==================== Global State ====================
+        let nodes = [];
+        let selectedNode = null;
+        let nodeIdCounter = 1;
+        let draggedNodeType = null;
+
+        // ==================== Drag and Drop ====================
+        const paletteNodes = document.querySelectorAll('.palette-node');
+        const canvas = document.getElementById('canvas');
+        const emptyState = document.getElementById('emptyState');
+
+        paletteNodes.forEach(node => {
+            node.addEventListener('dragstart', (e) => {
+                draggedNodeType = e.target.closest('.palette-node').dataset.type;
+            });
+        });
+
+        canvas.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+
+        canvas.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (!draggedNodeType) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left + canvas.scrollLeft;
+            const y = e.clientY - rect.top + canvas.scrollTop;
+
+            createNode(draggedNodeType, x, y);
+            draggedNodeType = null;
+        });
+
+        // ==================== Node Creation ====================
+        function createNode(type, x, y) {
+            const nodeId = `node-${nodeIdCounter++}`;
+            const node = {
+                id: nodeId,
+                type: type,
+                name: getDefaultNodeName(type),
+                x: x,
+                y: y,
+                config: getDefaultConfig(type)
+            };
+
+            nodes.push(node);
+            renderNode(node);
+            updateStats();
+            updateYAML();
+
+            if (emptyState) {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        function getDefaultNodeName(type) {
+            const names = {
+                'start': '开始',
+                'end': '结束',
+                'llm': 'LLM 处理',
+                'http': 'HTTP 请求',
+                'code': '代码执行',
+                'condition': '条件判断'
+            };
+            return names[type] || type;
+        }
+
+        function getDefaultConfig(type) {
+            const configs = {
+                'start': {},
+                'end': {},
+                'llm': {
+                    model: 'gpt-4',
+                    prompt: '',
+                    temperature: 0.7,
+                    max_tokens: 2000
+                },
+                'http': {
+                    method: 'GET',
+                    url: '',
+                    headers: {},
+                    body: ''
+                },
+                'code': {
+                    language: 'python',
+                    code: '# 在此编写代码'
+                },
+                'condition': {
+                    expression: '',
+                    true_branch: '',
+                    false_branch: ''
+                }
+            };
+            return configs[type] || {};
+        }
+
+        // ==================== Node Rendering ====================
+        function renderNode(node) {
+            const nodeEl = document.createElement('div');
+            nodeEl.className = `workflow-node ${node.type} fade-in`;
+            nodeEl.id = node.id;
+            nodeEl.style.left = node.x + 'px';
+            nodeEl.style.top = node.y + 'px';
+
+            const icon = getNodeIcon(node.type);
+
+            nodeEl.innerHTML = `
+                <div class="node-header">
+                    <div class="node-icon ${node.type}">${icon}</div>
+                    <div class="node-title">${node.name}</div>
+                    <span class="node-type-badge ${node.type}">${node.type}</span>
+                </div>
+                <div class="node-content">
+                    ${getNodeDescription(node)}
+                </div>
+                <div class="node-actions">
+                    <button class="luxury-button size-sm variant-ghost" onclick="editNode('${node.id}')">⚙️</button>
+                    <button class="luxury-button size-sm variant-ghost" onclick="duplicateNode('${node.id}')">📋</button>
+                    <button class="luxury-button size-sm variant-danger" onclick="deleteNode('${node.id}')">🗑️</button>
+                </div>
+            `;
+
+            nodeEl.addEventListener('click', (e) => {
+                if (!e.target.closest('.node-actions')) {
+                    selectNode(node.id);
+                }
+            });
+
+            makeNodeDraggable(nodeEl, node);
+            canvas.appendChild(nodeEl);
+        }
+
+        function getNodeIcon(type) {
+            const icons = {
+                'start': '▶',
+                'end': '⏹',
+                'llm': '🤖',
+                'http': '🌐',
+                'code': '💻',
+                'condition': '◆'
+            };
+            return icons[type] || '●';
+        }
+
+        function getNodeDescription(node) {
+            const descriptions = {
+                'start': '工作流入口',
+                'end': '工作流终点',
+                'llm': `模型: ${node.config.model || 'gpt-4'}`,
+                'http': `${node.config.method || 'GET'} ${node.config.url || '未配置URL'}`,
+                'code': `语言: ${node.config.language || 'python'}`,
+                'condition': '条件分支'
+            };
+            return descriptions[node.type] || '未配置';
+        }
+
+        // ==================== Node Dragging ====================
+        function makeNodeDraggable(element, node) {
+            let isDragging = false;
+            let startX, startY, initialLeft, initialTop;
+
+            element.addEventListener('mousedown', (e) => {
+                if (e.target.closest('.node-actions')) return;
+
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                initialLeft = node.x;
+                initialTop = node.y;
+
+                element.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+
+                const deltaX = e.clientX - startX;
+                const deltaY = e.clientY - startY;
+
+                node.x = initialLeft + deltaX;
+                node.y = initialTop + deltaY;
+
+                element.style.left = node.x + 'px';
+                element.style.top = node.y + 'px';
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    element.style.cursor = 'move';
+                    updateYAML();
+                }
+            });
+        }
+
+        // ==================== Node Selection ====================
+        function selectNode(nodeId) {
+            // Deselect previous
+            const prevSelected = document.querySelector('.workflow-node.selected');
+            if (prevSelected) {
+                prevSelected.classList.remove('selected');
+            }
+
+            // Select new
+            const nodeEl = document.getElementById(nodeId);
+            if (nodeEl) {
+                nodeEl.classList.add('selected');
+            }
+
+            selectedNode = nodes.find(n => n.id === nodeId);
+            renderProperties(selectedNode);
+        }
+
+        // ==================== Properties Panel ====================
+        function renderProperties(node) {
+            const propertiesContent = document.getElementById('propertiesContent');
+
+            if (!node) {
+                propertiesContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⚙️</div>
+                        <div class="empty-title">未选择节点</div>
+                        <div class="empty-text">点击画布中的节点以编辑其属性</div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="property-group">
+                    <label class="property-label">节点名称</label>
+                    <input type="text" class="property-input" value="${node.name}"
+                           onchange="updateNodeProperty('${node.id}', 'name', this.value)">
+                </div>
+
+                <div class="property-group">
+                    <label class="property-label">节点类型</label>
+                    <input type="text" class="property-input" value="${node.type}" disabled>
+                </div>
+            `;
+
+            // Type-specific properties
+            switch(node.type) {
+                case 'llm':
+                    html += `
+                        <div class="property-group">
+                            <label class="property-label">模型</label>
+                            <select class="property-select" onchange="updateNodeConfig('${node.id}', 'model', this.value)">
+                                <option value="gpt-4" ${node.config.model === 'gpt-4' ? 'selected' : ''}>GPT-4</option>
+                                <option value="gpt-3.5-turbo" ${node.config.model === 'gpt-3.5-turbo' ? 'selected' : ''}>GPT-3.5 Turbo</option>
+                                <option value="claude-3" ${node.config.model === 'claude-3' ? 'selected' : ''}>Claude 3</option>
+                            </select>
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">提示词</label>
+                            <textarea class="property-input property-textarea"
+                                      onchange="updateNodeConfig('${node.id}', 'prompt', this.value)">${node.config.prompt || ''}</textarea>
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">Temperature</label>
+                            <input type="number" class="property-input" min="0" max="2" step="0.1"
+                                   value="${node.config.temperature || 0.7}"
+                                   onchange="updateNodeConfig('${node.id}', 'temperature', parseFloat(this.value))">
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">Max Tokens</label>
+                            <input type="number" class="property-input" min="1" max="8000"
+                                   value="${node.config.max_tokens || 2000}"
+                                   onchange="updateNodeConfig('${node.id}', 'max_tokens', parseInt(this.value))">
+                        </div>
+                    `;
+                    break;
+
+                case 'http':
+                    html += `
+                        <div class="property-group">
+                            <label class="property-label">请求方法</label>
+                            <select class="property-select" onchange="updateNodeConfig('${node.id}', 'method', this.value)">
+                                <option value="GET" ${node.config.method === 'GET' ? 'selected' : ''}>GET</option>
+                                <option value="POST" ${node.config.method === 'POST' ? 'selected' : ''}>POST</option>
+                                <option value="PUT" ${node.config.method === 'PUT' ? 'selected' : ''}>PUT</option>
+                                <option value="DELETE" ${node.config.method === 'DELETE' ? 'selected' : ''}>DELETE</option>
+                            </select>
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">URL</label>
+                            <input type="text" class="property-input" value="${node.config.url || ''}"
+                                   onchange="updateNodeConfig('${node.id}', 'url', this.value)"
+                                   placeholder="https://api.example.com/endpoint">
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">请求体</label>
+                            <textarea class="property-input property-textarea"
+                                      onchange="updateNodeConfig('${node.id}', 'body', this.value)"
+                                      placeholder='{"key": "value"}'>${node.config.body || ''}</textarea>
+                        </div>
+                    `;
+                    break;
+
+                case 'code':
+                    html += `
+                        <div class="property-group">
+                            <label class="property-label">编程语言</label>
+                            <select class="property-select" onchange="updateNodeConfig('${node.id}', 'language', this.value)">
+                                <option value="python" ${node.config.language === 'python' ? 'selected' : ''}>Python</option>
+                                <option value="javascript" ${node.config.language === 'javascript' ? 'selected' : ''}>JavaScript</option>
+                                <option value="bash" ${node.config.language === 'bash' ? 'selected' : ''}>Bash</option>
+                            </select>
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">代码</label>
+                            <textarea class="property-input property-textarea"
+                                      onchange="updateNodeConfig('${node.id}', 'code', this.value)"
+                                      style="min-height: 200px; font-family: var(--font-mono);">${node.config.code || '# 在此编写代码'}</textarea>
+                        </div>
+                    `;
+                    break;
+
+                case 'condition':
+                    html += `
+                        <div class="property-group">
+                            <label class="property-label">条件表达式</label>
+                            <input type="text" class="property-input" value="${node.config.expression || ''}"
+                                   onchange="updateNodeConfig('${node.id}', 'expression', this.value)"
+                                   placeholder="例: {{input}} > 100">
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">True 分支</label>
+                            <input type="text" class="property-input" value="${node.config.true_branch || ''}"
+                                   onchange="updateNodeConfig('${node.id}', 'true_branch', this.value)"
+                                   placeholder="下一个节点ID">
+                        </div>
+
+                        <div class="property-group">
+                            <label class="property-label">False 分支</label>
+                            <input type="text" class="property-input" value="${node.config.false_branch || ''}"
+                                   onchange="updateNodeConfig('${node.id}', 'false_branch', this.value)"
+                                   placeholder="下一个节点ID">
+                        </div>
+                    `;
+                    break;
+            }
+
+            propertiesContent.innerHTML = html;
+        }
+
+        // ==================== Property Updates ====================
+        function updateNodeProperty(nodeId, property, value) {
+            const node = nodes.find(n => n.id === nodeId);
+            if (node) {
+                node[property] = value;
+                const nodeEl = document.getElementById(nodeId);
+                if (nodeEl) {
+                    const titleEl = nodeEl.querySelector('.node-title');
+                    if (titleEl) titleEl.textContent = value;
+                }
+                updateYAML();
+            }
+        }
+
+        function updateNodeConfig(nodeId, key, value) {
+            const node = nodes.find(n => n.id === nodeId);
+            if (node) {
+                node.config[key] = value;
+
+                // Update node description
+                const nodeEl = document.getElementById(nodeId);
+                if (nodeEl) {
+                    const contentEl = nodeEl.querySelector('.node-content');
+                    if (contentEl) {
+                        contentEl.textContent = getNodeDescription(node);
+                    }
+                }
+
+                updateYAML();
+            }
+        }
+
+        // ==================== Node Actions ====================
+        function editNode(nodeId) {
+            selectNode(nodeId);
+        }
+
+        function duplicateNode(nodeId) {
+            const node = nodes.find(n => n.id === nodeId);
+            if (node) {
+                createNode(node.type, node.x + 50, node.y + 50);
+            }
+        }
+
+        function deleteNode(nodeId) {
+            const nodeEl = document.getElementById(nodeId);
+            if (nodeEl) {
+                nodeEl.remove();
+            }
+
+            nodes = nodes.filter(n => n.id !== nodeId);
+
+            if (selectedNode && selectedNode.id === nodeId) {
+                selectedNode = null;
+                renderProperties(null);
+            }
+
+            updateStats();
+            updateYAML();
+
+            if (nodes.length === 0 && emptyState) {
+                emptyState.style.display = 'flex';
+            }
+        }
+
+        // ==================== Stats ====================
+        function updateStats() {
+            document.getElementById('nodeCount').textContent = nodes.length;
+            document.getElementById('connectionCount').textContent = 0; // TODO: Implement connections
+        }
+
+        // ==================== YAML Generation ====================
+        function updateYAML() {
+            const yaml = generateYAML();
+            document.getElementById('yamlOutput').textContent = yaml;
+        }
+
+        function generateYAML() {
+            if (nodes.length === 0) {
+                return `app:
+  name: "未命名工作流"
+  mode: "workflow"
+
+workflow:
+  nodes: []
+
+# 从左侧拖拽节点开始构建工作流`;
+            }
+
+            let yaml = `app:
+  name: "Dify 工作流"
+  mode: "workflow"
+  version: "1.0"
+
+workflow:
+  nodes:\n`;
+
+            nodes.forEach((node, index) => {
+                yaml += `    - id: "${node.id}"\n`;
+                yaml += `      type: "${node.type}"\n`;
+                yaml += `      name: "${node.name}"\n`;
+                yaml += `      position:\n`;
+                yaml += `        x: ${Math.round(node.x)}\n`;
+                yaml += `        y: ${Math.round(node.y)}\n`;
+
+                if (Object.keys(node.config).length > 0) {
+                    yaml += `      config:\n`;
+
+                    for (const [key, value] of Object.entries(node.config)) {
+                        if (typeof value === 'string') {
+                            yaml += `        ${key}: "${value}"\n`;
+                        } else if (typeof value === 'object') {
+                            yaml += `        ${key}: ${JSON.stringify(value)}\n`;
+                        } else {
+                            yaml += `        ${key}: ${value}\n`;
+                        }
+                    }
+                }
+
+                if (index < nodes.length - 1) {
+                    yaml += `\n`;
+                }
+            });
+
+            yaml += `\n  connections: []\n`;
+            yaml += `\n# Generated by Dify WorkBench`;
+
+            return yaml;
+        }
+
+        // ==================== Toolbar Actions ====================
+        function clearWorkflow() {
+            if (nodes.length === 0) return;
+
+            if (confirm('确定要清空整个工作流吗？此操作不可撤销。')) {
+                nodes.forEach(node => {
+                    const nodeEl = document.getElementById(node.id);
+                    if (nodeEl) nodeEl.remove();
+                });
+
+                nodes = [];
+                selectedNode = null;
+                renderProperties(null);
+                updateStats();
+                updateYAML();
+
+                if (emptyState) {
+                    emptyState.style.display = 'flex';
+                }
+            }
+        }
+
+        function saveWorkflow() {
+            const workflow = {
+                nodes: nodes,
+                timestamp: new Date().toISOString()
+            };
+
+            const json = JSON.stringify(workflow, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `workflow-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            alert('✓ 工作流已保存！');
+        }
+
+        function exportYAML() {
+            const yaml = generateYAML();
+            const blob = new Blob([yaml], { type: 'text/yaml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `workflow-${Date.now()}.yaml`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            alert('✓ YAML DSL 已导出！');
+        }
+
+        function copyYAML() {
+            const yamlText = document.getElementById('yamlOutput').textContent;
+            navigator.clipboard.writeText(yamlText).then(() => {
+                alert('✓ YAML 已复制到剪贴板！');
+            }).catch(err => {
+                console.error('复制失败:', err);
+            });
+        }
+
+        // ==================== Zoom Controls ====================
+        let zoomLevel = 1;
+
+        function zoomIn() {
+            zoomLevel = Math.min(zoomLevel + 0.1, 2);
+            applyZoom();
+        }
+
+        function zoomOut() {
+            zoomLevel = Math.max(zoomLevel - 0.1, 0.5);
+            applyZoom();
+        }
+
+        function zoomReset() {
+            zoomLevel = 1;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            canvas.style.transform = `scale(${zoomLevel})`;
+            canvas.style.transformOrigin = 'top left';
+        }
+
+        // ==================== Initialization ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            updateYAML();
+        });
+
+        // Prevent text selection during drag
+        document.addEventListener('selectstart', (e) => {
+            if (e.target.closest('.workflow-node')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
